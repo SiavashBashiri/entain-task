@@ -10,11 +10,11 @@ export const routes: Routes = [
       {
         path: 'employees',
         loadComponent: () =>
-          import('./features/employees/components/employee/employee').then((m) => m.Employee),
+          import('./features/employees/components/employee/employee').then((c) => c.Employee),
       },
       {
         path: 'tags',
-        loadComponent: () => import('./features/tags/components/tag/tag').then((m) => m.Tag),
+        loadComponent: () => import('./features/tags/components/tag/tag').then((c) => c.Tag),
       },
     ],
   },
