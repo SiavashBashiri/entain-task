@@ -4,7 +4,6 @@ import { Employee } from '../models/employee';
 import { OfficeLocation } from '../consts/office-location.const';
 import { ApiEndpoints } from '../../../core/consts/api-endpoints';
 import { CreateEmployeeRequest } from '../models/create-employee-request';
-import { UpdateEmployeeRequest } from '../models/update-employee-request';
 import { Observable } from 'rxjs';
 import { ListResponse } from '../../../shared/models/list-response';
 
@@ -18,7 +17,7 @@ export class EmployeesService {
   private readonly office = signal<OfficeLocation | null>(null);
   private readonly search = signal('');
   private readonly page = signal(1);
-  private readonly limit = signal(5);
+  private readonly limit = signal(8);
 
   public readonly employees = httpResource<ListResponse<Employee[]>>(() => ({
     url: this.api,
@@ -30,6 +29,10 @@ export class EmployeesService {
       ...(this.office() ? { office: this.office()! } : {}),
     },
   }));
+
+  public create(employee: CreateEmployeeRequest): Observable<Employee> {
+    return this.http.post<Employee>(this.api, employee);
+  }
 
   public details(id: string): Observable<Employee> {
     return this.http.get<Employee>(`${this.api}/${id}`);
