@@ -1,7 +1,7 @@
 import { HttpClient, httpResource } from '@angular/common/http';
 import { computed, inject, Service } from '@angular/core';
-import { ApiEndpoints } from '../../../core/consts/api-endpoints';
 import { Observable } from 'rxjs';
+import { ApiEndpoints } from '../../../core/consts/api-endpoints';
 import { Tag } from '../models/tag';
 
 @Service()
@@ -18,6 +18,10 @@ export class TagsService {
 
   public create(tag: Partial<Tag>): Observable<Tag> {
     return this.http.post<Tag>(this.api, tag);
+  }
+
+  public update(id: string | number, tag: Partial<Tag>): Observable<Tag> {
+    return this.http.patch<Tag>(`${this.api}/${id}`, tag);
   }
 
   public details(id: string): Observable<Tag> {
