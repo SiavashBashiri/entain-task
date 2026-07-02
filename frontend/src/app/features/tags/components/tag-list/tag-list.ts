@@ -36,9 +36,18 @@ export class TagList {
   private readonly snackBar = inject(MatSnackBar);
 
   public openCreateDialog(): void {
+    this.openDialog();
+  }
+
+  public openEditDialog(tag: Tag): void {
+    this.openDialog(tag);
+  }
+
+  private openDialog(tag?: Tag): void {
     this.dialog.open(TagDialog, {
       width: '420px',
       autoFocus: false,
+      data: tag,
     });
   }
 
