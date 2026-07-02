@@ -1,7 +1,7 @@
 import { OfficeLocation } from '../consts/office-location.const';
 
 export interface Employee {
-  id: string | number;
+  id: string;
   firstName: string;
   lastName: string;
   office: OfficeLocation;
