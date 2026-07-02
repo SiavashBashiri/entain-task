@@ -37,7 +37,6 @@
       <mat-form-field appearance="outline" (click)="picker.open()">
         <mat-label>Date Of Birth</mat-label>
         <input matInput [matDatepicker]="picker" [formField]="employeeForm.dateOfBirth" />
-        <mat-hint>MM/DD/YYYY</mat-hint>
         @if (employeeForm.dateOfBirth().errors()) {
           <mat-error>Date of Birth is required</mat-error>
         }
