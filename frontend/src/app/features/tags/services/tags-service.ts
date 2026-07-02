@@ -20,6 +20,10 @@ export class TagsService {
     return this.http.post<Tag>(this.api, tag);
   }
 
+  public delete(id: string | number): Observable<void> {
+    return this.http.delete<void>(`${this.api}/${id}`);
+  }
+
   public details(id: string): Observable<Tag> {
     return this.http.get<Tag>(`${this.api}/${id}`);
   }
