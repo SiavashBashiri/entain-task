@@ -16,6 +16,10 @@ export class TagsService {
     method: 'GET',
   }));
 
+  public create(tag: Partial<Tag>): Observable<Tag> {
+    return this.http.post<Tag>(this.api, tag);
+  }
+
   public details(id: string): Observable<Tag> {
     return this.http.get<Tag>(`${this.api}/${id}`);
   }
