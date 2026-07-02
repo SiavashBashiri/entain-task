@@ -4,18 +4,18 @@ A full-stack employee management system built for Entain NCE, supporting three o
 
 ## Tech Stack
 
-| Layer    | Technology                                 |
-| -------- | ------------------------------------------ |
-| Frontend | Angular 19 (Standalone) + Angular Material |
-| Backend  | NestJS                                     |
-| Database | MongoDB + Mongoose                         |
+| Layer    | Technology                        |
+| -------- | --------------------------------- |
+| Frontend | Angular 22.0.4 + Angular Material |
+| Backend  | NestJS                            |
+| Database | MongoDB + Mongoose                |
 
 ## Project Structure
 
 ```
 employee-management/
 ├── backend/        # NestJS REST API
-├── frontend/       # Angular 19 SPA
+├── frontend/       # Angular 22.0.4
 └── README.md
 ```
 
