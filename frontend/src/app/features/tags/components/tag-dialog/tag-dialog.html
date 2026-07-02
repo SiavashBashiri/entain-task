@@ -1,0 +1,39 @@
+<h2 mat-dialog-title>Create Tag</h2>
+
+<mat-dialog-content>
+  <div class="tag-dialog__form">
+    <mat-form-field appearance="outline" class="tag-dialog__field">
+      <mat-label>Label</mat-label>
+      <input matInput [formField]="tagForm.label" placeholder="Enter label" />
+      @if (tagForm.label().errors()) {
+        <mat-error>Label is required</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="tag-dialog__field">
+      <mat-label>Color</mat-label>
+      <input matInput [formField]="tagForm.color" placeholder="Enter color" />
+      @if (tagForm.color().errors()) {
+        <mat-error>Color is required</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="tag-dialog__field">
+      <mat-label>Type</mat-label>
+      <mat-select [formField]="tagForm.type">
+        <mat-option [value]="'positive'">Positive</mat-option>
+        <mat-option [value]="'negative'">Negative</mat-option>
+      </mat-select>
+      @if (tagForm.type().errors()) {
+        <mat-error>Type is required</mat-error>
+      }
+    </mat-form-field>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Cancel</button>
+  <button mat-flat-button color="primary" [disabled]="tagForm().invalid()" (click)="onSubmit()">
+    Create Tag
+  </button>
+</mat-dialog-actions>
