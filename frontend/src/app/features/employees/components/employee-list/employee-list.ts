@@ -1,13 +1,24 @@
 import { Component, inject } from '@angular/core';
-import { MatPaginatorModule } from '@angular/material/paginator';
-import { MatTableModule } from '@angular/material/table';
-import { EmployeesService } from '../../services/employee.service';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDialog } from '@angular/material/dialog';
+import { MatIconModule } from '@angular/material/icon';
+import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { PageEvent } from '@angular/material/paginator';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatTableModule } from '@angular/material/table';
+import { Employee } from '../../models/employee';
+import { EmployeesService } from '../../services/employee.service';
+import { EmployeeDialog } from '../employee-dialog/employee-dialog';
 
 @Component({
   selector: 'app-employee-list',
-  imports: [MatTableModule, MatPaginatorModule, MatProgressSpinnerModule],
+  imports: [
+    MatTableModule,
+    MatPaginatorModule,
+    MatProgressSpinnerModule,
+    MatButtonModule,
+    MatIconModule,
+  ],
   templateUrl: './employee-list.html',
   styleUrl: './employee-list.scss',
 })
@@ -18,10 +29,33 @@ export class EmployeeList {
     'office',
     'dateOfBirth',
     'phoneNumber',
+    'actions',
   ];
   public readonly employeesService = inject(EmployeesService);
+  private readonly dialog = inject(MatDialog);
+  private readonly snackBar = inject(MatSnackBar);
+  private readonly durationInSeconds = 5;
 
   public onPageChange(event: PageEvent): void {
     this.employeesService.setPagination(event.pageIndex + 1, event.pageSize);
+  }
+
+  public onEditEmployee(employee: Employee): void {
+    const dialogRef = this.dialog.open(EmployeeDialog, {
+      width: '700px',
+      disableClose: true,
+      data: employee,
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result) this.employeesService.employees.reload();
+      this.openSnackBar('The Employee updated successfully!');
+    });
+  }
+
+  private openSnackBar(message: string): void {
+    this.snackBar.open(message, '', {
+      duration: this.durationInSeconds * 1000,
+    });
   }
 }

@@ -1,9 +1,10 @@
 import { Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { EmployeesService } from '../../services/employee.service';
 import { EmployeeDialog } from '../employee-dialog/employee-dialog';
 import { EmployeeList } from '../employee-list/employee-list';
-import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-employee',
@@ -14,22 +15,26 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 export class Employee {
   private readonly dialog = inject(MatDialog);
   private readonly snackBar = inject(MatSnackBar);
+  private readonly employeesService = inject(EmployeesService);
   private readonly durationInSeconds = 5;
 
   public onOpenAddEmployeeDialog(): void {
     const dialogRef = this.dialog.open(EmployeeDialog, {
       width: '700px',
       disableClose: true,
-      data: Employee || null,
+      data: null,
     });
 
     dialogRef.afterClosed().subscribe((result) => {
-      if (result) this.openSnackBar();
+      if (result) {
+        this.employeesService.employees.reload();
+        this.openSnackBar('The Employee added successfully!');
+      }
     });
   }
 
-  private openSnackBar(): void {
-    this.snackBar.open('The Employee is added successfully!', '', {
+  private openSnackBar(message: string): void {
+    this.snackBar.open(message, '', {
       duration: this.durationInSeconds * 1000,
     });
   }
