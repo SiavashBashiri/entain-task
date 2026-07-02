@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
-import { MatDialog } from '@angular/material/dialog';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
@@ -9,6 +9,7 @@ import { MatTableModule } from '@angular/material/table';
 import { Employee } from '../../models/employee';
 import { EmployeesService } from '../../services/employee.service';
 import { EmployeeDialog } from '../employee-dialog/employee-dialog';
+import { ConfirmDeleteDialog } from '../confirm-delete-dialog/confirm-delete-dialog';
 
 @Component({
   selector: 'app-employee-list',
@@ -18,6 +19,7 @@ import { EmployeeDialog } from '../employee-dialog/employee-dialog';
     MatProgressSpinnerModule,
     MatButtonModule,
     MatIconModule,
+    MatDialogModule,
   ],
   templateUrl: './employee-list.html',
   styleUrl: './employee-list.scss',
@@ -48,8 +50,29 @@ export class EmployeeList {
     });
 
     dialogRef.afterClosed().subscribe((result) => {
-      if (result) this.employeesService.employees.reload();
-      this.openSnackBar('The Employee updated successfully!');
+      if (result) {
+        this.employeesService.employees.reload();
+        this.openSnackBar('The Employee updated successfully!');
+      }
+    });
+  }
+
+  public onDeleteEmployee(employee: Employee): void {
+    const dialogRef = this.dialog.open(ConfirmDeleteDialog, {
+      width: '420px',
+      disableClose: true,
+      data: employee,
+    });
+
+    dialogRef.afterClosed().subscribe((confirmed) => {
+      if (!confirmed) {
+        return;
+      }
+
+      this.employeesService.delete(employee.id).subscribe(() => {
+        this.employeesService.employees.reload();
+        this.openSnackBar('The Employee deleted successfully!');
+      });
     });
   }
 
