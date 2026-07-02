@@ -1,11 +1,11 @@
 import { HttpClient, httpResource } from '@angular/common/http';
 import { computed, inject, Service, signal } from '@angular/core';
-import { Employee } from '../models/employee';
-import { OfficeLocation } from '../consts/office-location.const';
-import { ApiEndpoints } from '../../../core/consts/api-endpoints';
-import { CreateEmployeeRequest } from '../models/create-employee-request';
 import { Observable } from 'rxjs';
+import { ApiEndpoints } from '../../../core/consts/api-endpoints';
 import { ListResponse } from '../../../shared/models/list-response';
+import { OfficeLocation } from '../consts/office-location.const';
+import { CreateEmployeeRequest } from '../models/create-employee-request';
+import { Employee } from '../models/employee';
 
 @Service()
 export class EmployeesService {
@@ -32,6 +32,13 @@ export class EmployeesService {
 
   public create(employee: CreateEmployeeRequest): Observable<Employee> {
     return this.http.post<Employee>(this.api, employee);
+  }
+
+  public update(
+    id: string | number,
+    employee: Partial<CreateEmployeeRequest>,
+  ): Observable<Employee> {
+    return this.http.patch<Employee>(`${this.api}/${id}`, employee);
   }
 
   public details(id: string): Observable<Employee> {

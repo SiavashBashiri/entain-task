@@ -45,6 +45,7 @@ export class EmployeeDialog {
   public readonly tagsService = inject(TagsService);
   private readonly employeesService = inject(EmployeesService);
   public readonly employeeModel = signal<EmployeeForm>(this.createInitialEmployeeModel());
+  public readonly isEditMode = computed(() => Boolean(this.employee?.id));
 
   public readonly employeeForm = form(this.employeeModel, (schemaPath) => {
     required(schemaPath.firstName, { message: 'first name is required' });
@@ -105,7 +106,11 @@ export class EmployeeDialog {
       negativeTagIds: formValue.negativeTagIds,
     };
 
-    this.employeesService.create(payload).subscribe({
+    const request$ = this.isEditMode()
+      ? this.employeesService.update(this.employee!.id, payload)
+      : this.employeesService.create(payload);
+
+    request$.subscribe({
       next: () => this.dialogRef.close(payload),
       error: () => this.dialogRef.close(),
     });
