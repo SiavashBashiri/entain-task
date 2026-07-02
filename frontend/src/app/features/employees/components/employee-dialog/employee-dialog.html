@@ -1,0 +1,130 @@
+<form (submit)="onSubmit($event)">
+  <h2 mat-dialog-title>User Profile</h2>
+
+  <mat-dialog-content>
+    <div style="display: flex; flex-direction: column; gap: 16px; padding-top: 8px">
+      <mat-form-field appearance="outline">
+        <mat-label>First Name</mat-label>
+        <input matInput [formField]="employeeForm.firstName" placeholder="John" />
+        @if (employeeForm.firstName().errors()) {
+          <mat-error>First Name is required</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Last Name</mat-label>
+        <input matInput [formField]="employeeForm.lastName" placeholder="Brown" />
+        @if (employeeForm.lastName().errors()) {
+          <mat-error>Last Name is required</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Phone Number</mat-label>
+        <span matTextPrefix>+1 &nbsp;</span>
+        <input
+          type="tel"
+          matInput
+          [formField]="employeeForm.phoneNumber"
+          placeholder="555-555-1234"
+        />
+        @if (employeeForm.phoneNumber().errors()) {
+          <mat-error>Phone Number is required</mat-error>
+        }
+        <mat-icon matSuffix>mode_edit</mat-icon>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" (click)="picker.open()">
+        <mat-label>Date Of Birth</mat-label>
+        <input matInput [matDatepicker]="picker" [formField]="employeeForm.dateOfBirth" />
+        <mat-hint>MM/DD/YYYY</mat-hint>
+        @if (employeeForm.dateOfBirth().errors()) {
+          <mat-error>Date of Birth is required</mat-error>
+        }
+        <mat-datepicker #picker></mat-datepicker>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Office Location</mat-label>
+        <mat-select [formField]="employeeForm.office">
+          @for (location of officeLocations(); track location) {
+            <mat-option [value]="location">{{ location }}</mat-option>
+          }
+        </mat-select>
+        @if (employeeForm.office().errors()) {
+          <mat-error>Office Location is required</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Positive Tags</mat-label>
+        <mat-chip-grid #positiveChipGrid aria-label="Positive tags">
+          @for (tag of selectedPositiveTags(); track tag.id) {
+            <mat-chip-row (removed)="onRemovePositiveChip(tag)">
+              {{ tag.label }}
+              <button matChipRemove [attr.aria-label]="'Remove ' + tag.label">
+                <mat-icon>cancel</mat-icon>
+              </button>
+            </mat-chip-row>
+          }
+        </mat-chip-grid>
+        <input
+          [matChipInputFor]="positiveChipGrid"
+          [matAutocomplete]="positiveAutocomplete"
+          [value]="positiveTagFilter()"
+          (input)="positiveTagFilter.set($any($event.target).value)"
+          placeholder="Search positive tags"
+        />
+        <mat-autocomplete
+          #positiveAutocomplete="matAutocomplete"
+          (optionSelected)="onSelectPositiveTag($event.option.value)"
+        >
+          @for (tag of filteredPositiveTags(); track tag.id) {
+            <mat-option [value]="tag">{{ tag.label }}</mat-option>
+          }
+        </mat-autocomplete>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Negative Tags</mat-label>
+        <mat-chip-grid #negativeChipGrid aria-label="Negative tags">
+          @for (tag of selectedNegativeTags(); track tag.id) {
+            <mat-chip-row (removed)="onRemoveNegativeChip(tag)">
+              {{ tag.label }}
+              <button matChipRemove [attr.aria-label]="'Remove ' + tag.label">
+                <mat-icon>cancel</mat-icon>
+              </button>
+            </mat-chip-row>
+          }
+        </mat-chip-grid>
+        <input
+          [matChipInputFor]="negativeChipGrid"
+          [matAutocomplete]="negativeAutocomplete"
+          [value]="negativeTagFilter()"
+          (input)="negativeTagFilter.set($any($event.target).value)"
+          placeholder="Search negative tags"
+        />
+        <mat-autocomplete
+          #negativeAutocomplete="matAutocomplete"
+          (optionSelected)="onSelectNegativeTag($event.option.value)"
+        >
+          @for (tag of filteredNegativeTags(); track tag.id) {
+            <mat-option [value]="tag">{{ tag.label }}</mat-option>
+          }
+        </mat-autocomplete>
+      </mat-form-field>
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button (click)="onCancel()">Cancel</button>
+    <button
+      mat-flat-button
+      color="primary"
+      [disabled]="employeeForm().invalid()"
+      (click)="onSubmit($event)"
+    >
+      Save
+    </button>
+  </mat-dialog-actions>
+</form>
