@@ -1,7 +1,5 @@
 import { Routes } from '@angular/router';
 import { Layout } from './core/layout/layout';
-import { Employee } from './features/employees/components/employee/employee';
-import { Tag } from './features/tags/components/tag/tag';
 
 export const routes: Routes = [
   {
@@ -9,8 +7,15 @@ export const routes: Routes = [
     component: Layout,
     children: [
       { path: '', redirectTo: 'employees', pathMatch: 'full' },
-      { path: 'employees', component: Employee },
-      { path: 'tags', component: Tag },
+      {
+        path: 'employees',
+        loadComponent: () =>
+          import('./features/employees/components/employee/employee').then((c) => c.Employee),
+      },
+      {
+        path: 'tags',
+        loadComponent: () => import('./features/tags/components/tag/tag').then((c) => c.Tag),
+      },
     ],
   },
 ];
