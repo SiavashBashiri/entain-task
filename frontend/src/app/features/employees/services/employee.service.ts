@@ -34,11 +34,12 @@ export class EmployeesService {
     return this.http.post<Employee>(this.api, employee);
   }
 
-  public update(
-    id: string | number,
-    employee: Partial<CreateEmployeeRequest>,
-  ): Observable<Employee> {
+  public update(id: string, employee: Partial<CreateEmployeeRequest>): Observable<Employee> {
     return this.http.patch<Employee>(`${this.api}/${id}`, employee);
+  }
+
+  public delete(id: string): Observable<void> {
+    return this.http.delete<void>(`${this.api}/${id}`);
   }
 
   public details(id: string): Observable<Employee> {
