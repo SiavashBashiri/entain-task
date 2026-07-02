@@ -5,13 +5,12 @@ import {
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
-import { Employee, EmployeeDocument } from './schemas/employee.schema';
-import { Tag, TagDocument } from '../tags/schemas/tag.schema';
 import { TagType } from '../tags/consts/tag-type.const';
+import { Tag, TagDocument } from '../tags/schemas/tag.schema';
 import { CreateEmployeeDto } from './dto/create-employee.dto';
-import { UpdateEmployeeDto } from './dto/update-employee.dto';
-import { OfficeLocation } from './consts/office-location.const';
 import { GetEmployeesQueryDto } from './dto/get-employees.query';
+import { UpdateEmployeeDto } from './dto/update-employee.dto';
+import { Employee, EmployeeDocument } from './schemas/employee.schema';
 
 @Injectable()
 export class EmployeesService {

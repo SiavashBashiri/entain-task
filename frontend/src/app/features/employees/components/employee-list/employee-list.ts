@@ -8,8 +8,8 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatTableModule } from '@angular/material/table';
 import { Employee } from '../../models/employee';
 import { EmployeesService } from '../../services/employee.service';
-import { EmployeeDialog } from '../employee-dialog/employee-dialog';
 import { ConfirmDeleteDialog } from '../confirm-delete-dialog/confirm-delete-dialog';
+import { EmployeeDialog } from '../employee-dialog/employee-dialog';
 
 @Component({
   selector: 'app-employee-list',
