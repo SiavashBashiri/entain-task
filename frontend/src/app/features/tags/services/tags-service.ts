@@ -1,8 +1,8 @@
 import { HttpClient, httpResource } from '@angular/common/http';
-import { computed, inject, Service, signal } from '@angular/core';
+import { computed, inject, Service } from '@angular/core';
 import { ApiEndpoints } from '../../../core/consts/api-endpoints';
 import { Observable } from 'rxjs';
-import { Tag } from '../components/tag/tag';
+import { Tag } from '../models/tag';
 
 @Service()
 export class TagsService {
