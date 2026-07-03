@@ -1,2 +1,5 @@
-<button matButton="filled" (click)="onOpenAddEmployeeDialog()">Add Employee +</button>
-<app-employee-list />
+<button matButton="filled" (click)="onOpenAddEditDialog()">Add Employee +</button>
+<app-employee-list
+  (editEmployeeEmitter)="onOpenAddEditDialog($event)"
+  (deleteEmployeeEmitter)="openDeleteEmployeeDialog($event)"
+/>

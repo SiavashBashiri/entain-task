@@ -1,1 +1,5 @@
-<app-tag-list />
+<button mat-flat-button color="primary" (click)="onOpenAddTagDialog()">Add Tag +</button>
+<app-tag-list
+  (editTagEmitter)="openEditTagDialog($event)"
+  (deleteTagEmitter)="openDeleteTagDialog($event)"
+/>

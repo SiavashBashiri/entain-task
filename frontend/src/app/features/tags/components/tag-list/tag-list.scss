@@ -1,11 +1,7 @@
-.tag-list__actions {
+.tag-list {
   display: flex;
-  justify-content: flex-end;
-  margin-bottom: 16px;
-}
-
-.tag-list__submit {
-  align-self: flex-start;
+  justify-content: center;
+  align-items: center;
 }
 
 .tag-list__table {

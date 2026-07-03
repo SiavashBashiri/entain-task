@@ -24,6 +24,10 @@ export class TagsService {
     return this.http.patch<Tag>(`${this.api}/${id}`, tag);
   }
 
+  public delete(id: string | number): Observable<Tag> {
+    return this.http.delete<Tag>(`${this.api}/${id}`);
+  }
+
   public details(id: string): Observable<Tag> {
     return this.http.get<Tag>(`${this.api}/${id}`);
   }
