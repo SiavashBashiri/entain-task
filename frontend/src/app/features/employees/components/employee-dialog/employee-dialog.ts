@@ -38,33 +38,15 @@ import { EmployeesService } from '../../services/employee.service';
   templateUrl: './employee-dialog.html',
   styleUrl: './employee-dialog.scss',
 })
-export class EmployeeDialog {
-  public readonly employee = inject<Employee | null>(MAT_DIALOG_DATA, {
-    optional: true,
-  });
+export class EmployeeDialogComponent {
+  public readonly employee = inject<Employee | null>(MAT_DIALOG_DATA, { optional: true });
   public readonly tagsService = inject(TagsService);
-  private readonly employeesService = inject(EmployeesService);
   public readonly employeeModel = signal<EmployeeForm>(this.createInitialEmployeeModel());
   public readonly isEditMode = computed(() => Boolean(this.employee?.id));
-
-  public readonly employeeForm = form(this.employeeModel, (schemaPath) => {
-    required(schemaPath.firstName, { message: 'first name is required' });
-    required(schemaPath.lastName, { message: 'last name is required' });
-    required(schemaPath.phoneNumber, { message: 'phone number is required' });
-    required(schemaPath.office, { message: 'office location is required' });
-    required(schemaPath.dateOfBirth, { message: 'date of birth is required' });
-  });
-
   public readonly officeLocations = signal<OfficeLocation[]>(Object.values(OfficeLocation));
   public readonly positiveTagFilter = signal('');
   public readonly negativeTagFilter = signal('');
-  public readonly availableTags = computed(() => this.tagsService.data() ?? []);
-  public readonly availablePositiveTags = computed(() =>
-    this.availableTags().filter((tag) => tag.type === TagType.POSITIVE),
-  );
-  public readonly availableNegativeTags = computed(() =>
-    this.availableTags().filter((tag) => tag.type === TagType.NEGATIVE),
-  );
+
   public readonly selectedPositiveTags = computed(() =>
     this.getSelectedTags(this.availablePositiveTags(), this.employeeModel().positiveTagIds),
   );
@@ -86,26 +68,35 @@ export class EmployeeDialog {
     ),
   );
 
-  private readonly dialogRef = inject(MatDialogRef<EmployeeDialog>);
+  public readonly employeeForm = form(this.employeeModel, (schemaPath) => {
+    required(schemaPath.firstName, { message: 'first name is required' });
+    required(schemaPath.lastName, { message: 'last name is required' });
+    required(schemaPath.phoneNumber, { message: 'phone number is required' });
+    required(schemaPath.office, { message: 'office location is required' });
+    required(schemaPath.dateOfBirth, { message: 'date of birth is required' });
+  });
+
+  private readonly availableTags = computed(() => this.tagsService.data() ?? []);
+  private readonly availablePositiveTags = computed(() =>
+    this.availableTags().filter((tag) => tag.type === TagType.POSITIVE),
+  );
+  private readonly availableNegativeTags = computed(() =>
+    this.availableTags().filter((tag) => tag.type === TagType.NEGATIVE),
+  );
+  private readonly dialogRef = inject(MatDialogRef<EmployeeDialogComponent>);
+  private readonly employeesService = inject(EmployeesService);
 
   public onSubmit(event: Event): void {
     event.preventDefault();
-
     if (this.employeeForm().invalid()) {
       return;
     }
 
     const formValue = this.employeeForm().value() as EmployeeForm;
     const payload: CreateEmployeeRequest = {
-      firstName: formValue.firstName,
-      lastName: formValue.lastName,
+      ...formValue,
       office: formValue.office as OfficeLocation,
-      dateOfBirth: formValue.dateOfBirth,
-      phoneNumber: formValue.phoneNumber,
-      positiveTagIds: formValue.positiveTagIds,
-      negativeTagIds: formValue.negativeTagIds,
     };
-
     const request$ = this.isEditMode()
       ? this.employeesService.update(this.employee!.id, payload)
       : this.employeesService.create(payload);
@@ -124,42 +115,25 @@ export class EmployeeDialog {
     if (!tag.id) {
       return;
     }
-
-    const tagId = String(tag.id);
-
-    this.employeeModel.update((model) => ({
-      ...model,
-      positiveTagIds: this.addTagId(model.positiveTagIds, tagId),
-    }));
+    this.updateTagIds('positiveTagIds', (ids) => this.addTagId(ids, String(tag.id)));
     this.positiveTagFilter.set('');
   }
 
   public onSelectNegativeTag(tag: Tag): void {
     const tagId = Number(tag.id);
-
     if (!Number.isFinite(tagId)) {
       return;
     }
-
-    this.employeeModel.update((model) => ({
-      ...model,
-      negativeTagIds: this.addTagId(model.negativeTagIds, tagId),
-    }));
+    this.updateTagIds('negativeTagIds', (ids) => this.addTagId(ids, tagId));
     this.negativeTagFilter.set('');
   }
 
   public onRemovePositiveTag(tagId: string): void {
-    this.employeeModel.update((model) => ({
-      ...model,
-      positiveTagIds: this.removeTagId(model.positiveTagIds, tagId),
-    }));
+    this.updateTagIds('positiveTagIds', (ids) => this.removeTagId(ids, tagId));
   }
 
   public onRemoveNegativeTag(tagId: number): void {
-    this.employeeModel.update((model) => ({
-      ...model,
-      negativeTagIds: this.removeTagId(model.negativeTagIds, tagId),
-    }));
+    this.updateTagIds('negativeTagIds', (ids) => this.removeTagId(ids, tagId));
   }
 
   public onRemovePositiveChip(tag: Tag): void {
@@ -172,6 +146,13 @@ export class EmployeeDialog {
     if (typeof tag.id === 'number') {
       this.onRemoveNegativeTag(tag.id);
     }
+  }
+
+  private updateTagIds<K extends 'positiveTagIds' | 'negativeTagIds'>(
+    field: K,
+    updater: (ids: EmployeeForm[K]) => EmployeeForm[K],
+  ): void {
+    this.employeeModel.update((model) => ({ ...model, [field]: updater(model[field]) }));
   }
 
   private addTagId<T extends string | number>(tagIds: T[], tagId: T): T[] {
@@ -192,11 +173,9 @@ export class EmployeeDialog {
     query: string,
   ): Tag[] {
     const normalizedQuery = query.trim().toLowerCase();
-
     return tags.filter((tag) => {
       const isAlreadySelected = selectedTagIds.includes(tag.id as string | number);
       const matchesQuery = !normalizedQuery || tag.label.toLowerCase().includes(normalizedQuery);
-
       return !isAlreadySelected && matchesQuery;
     });
   }

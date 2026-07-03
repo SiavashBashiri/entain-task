@@ -9,12 +9,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { TagType } from '../../consts/tag-type.const';
 import { Tag } from '../../models/tag';
 import { TagsService } from '../../services/tags-service';
-
-interface TagFormModel {
-  label: string;
-  color: string;
-  type: TagType;
-}
+import { TagForm } from '../../models/tag-form';
 
 @Component({
   selector: 'app-tag-dialog',
@@ -30,14 +25,14 @@ interface TagFormModel {
   templateUrl: './tag-dialog.html',
   styleUrl: './tag-dialog.scss',
 })
-export class TagDialog {
+export class TagDialogComponent {
   public readonly tag = inject<Tag | null>(MAT_DIALOG_DATA, { optional: true });
   public readonly isEditMode = computed(() => Boolean(this.tag?.id));
   private readonly tagsService = inject(TagsService);
-  private readonly dialogRef = inject(MatDialogRef<TagDialog>);
+  private readonly dialogRef = inject(MatDialogRef<TagDialogComponent>);
   private readonly snackBar = inject(MatSnackBar);
 
-  public readonly tagModel = signal<TagFormModel>(this.createInitialTagModel());
+  public readonly tagModel = signal<TagForm>(this.createInitialTagModel());
   public readonly tagForm = form(this.tagModel, (schemaPath) => {
     required(schemaPath.label, { message: 'label is required' });
     required(schemaPath.color, { message: 'color is required' });
@@ -51,7 +46,7 @@ export class TagDialog {
       return;
     }
 
-    const formValue = this.tagForm().value() as TagFormModel;
+    const formValue = this.tagForm().value() as TagForm;
     const payload: Partial<Tag> = this.isEditMode()
       ? {
           label: formValue.label.trim(),
@@ -82,7 +77,7 @@ export class TagDialog {
     this.dialogRef.close(false);
   }
 
-  private createInitialTagModel(): TagFormModel {
+  private createInitialTagModel(): TagForm {
     return {
       label: this.tag?.label ?? '',
       color: this.tag?.color ?? '',

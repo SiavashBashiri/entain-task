@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { TagList } from './tag-list';
+import { TagListComponent } from './tag-list';
 
 describe('TagList', () => {
-  let component: TagList;
-  let fixture: ComponentFixture<TagList>;
+  let component: TagListComponent;
+  let fixture: ComponentFixture<TagListComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TagList],
+      imports: [TagListComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(TagList);
+    fixture = TestBed.createComponent(TagListComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

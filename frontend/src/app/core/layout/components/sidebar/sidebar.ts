@@ -12,7 +12,7 @@ import { MenuItem } from '../../models/menu-item';
   templateUrl: './sidebar.html',
   styleUrl: './sidebar.scss',
 })
-export class Sidebar {
+export class SidebarComponent {
   menuItems: Signal<MenuItem[]> = signal([
     { icon: 'group', label: 'Employees', route: '/employees' },
     { icon: 'style', label: 'Tags', route: '/tags' },
