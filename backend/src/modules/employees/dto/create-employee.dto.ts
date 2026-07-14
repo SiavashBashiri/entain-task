@@ -4,7 +4,6 @@ import {
   IsEnum,
   IsArray,
   IsNumber,
-  IsPhoneNumber,
 } from 'class-validator';
 import { OfficeLocation } from '../consts/office-location.const';
 
