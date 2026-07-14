@@ -4,30 +4,31 @@ import {
   IsEnum,
   IsArray,
   IsNumber,
+  IsPhoneNumber,
 } from 'class-validator';
 import { OfficeLocation } from '../consts/office-location.const';
 
 export class CreateEmployeeDto {
   @IsString()
-  firstName: string;
+  firstName!: string;
 
   @IsString()
-  lastName: string;
+  lastName!: string;
 
   @IsEnum(OfficeLocation)
-  office: OfficeLocation;
+  office!: OfficeLocation;
 
   @IsDateString()
-  dateOfBirth: string;
+  dateOfBirth!: string;
 
   @IsString()
-  phoneNumber: string;
+  phoneNumber!: string;
 
   @IsArray()
   @IsString({ each: true })
-  positiveTagIds: string[];
+  positiveTagIds!: string[];
 
   @IsArray()
   @IsNumber({}, { each: true })
-  negativeTagIds: number[];
+  negativeTagIds!: number[];
 }

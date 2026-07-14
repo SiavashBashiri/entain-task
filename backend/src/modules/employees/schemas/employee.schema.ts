@@ -18,33 +18,33 @@ export type EmployeeDocument = HydratedDocument<Employee>;
 })
 export class Employee {
   @Prop({ required: true })
-  firstName: string;
+  firstName!: string;
 
   @Prop({ required: true })
-  lastName: string;
+  lastName!: string;
 
   @Prop({ required: true, type: String, enum: Object.values(OfficeLocation) })
-  office: OfficeLocation;
+  office!: OfficeLocation;
 
   @Prop({ required: true, type: Date })
-  dateOfBirth: Date;
+  dateOfBirth!: Date;
 
   @Prop({ required: true })
-  phoneNumber: string;
+  phoneNumber!: string;
 
   @Prop({
     type: [String],
     required: true,
     default: [],
   })
-  positiveTagIds: string[];
+  positiveTagIds!: string[];
 
   @Prop({
     type: [Number],
     required: true,
     default: [],
   })
-  negativeTagIds: number[];
+  negativeTagIds!: number[];
 }
 
 export const EmployeeSchema = SchemaFactory.createForClass(Employee);
